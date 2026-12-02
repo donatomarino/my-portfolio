@@ -1,4 +1,6 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
   --background: #101414;
@@ -6,6 +8,8 @@
   --surface: #1e1e1e;
   --secondary: #a9baff;
   --bg-primary: #343434;
+  --font-sans: system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 }
 
 .light {
@@ -16,13 +20,22 @@
   --bg-primary: #ededed;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-jetbrains);
-  --color-secondary: var(--secondary);
-  --color-bg-primary: var(--bg-primary);
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.theme-icon-light {
+  display: none;
+}
+
+.light .theme-icon-dark {
+  display: none;
+}
+
+.light .theme-icon-light {
+  display: block;
 }
 
 body {
