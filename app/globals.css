@@ -10,14 +10,22 @@
   --bg-primary: #343434;
   --font-sans: system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
+  --terminal-bg: #222934;
+  --terminal-border: #383e4c;
+  --terminal-thumb: #383e4c;
+  --terminal-thumb-hover: #4a5260;
 }
 
 .light {
-  --background: #ffffff;
-  --foreground: #171717;
-  --surface: #f5f5f5;
-  --secondary: #4a5d9d;
-  --bg-primary: #ededed;
+  --background: #f8f9fa;
+  --foreground: #1a1a1a;
+  --surface: #e8ecf1;
+  --secondary: #2d5aa8;
+  --bg-primary: #d4dce8;
+  --terminal-bg: #2a3744;
+  --terminal-border: #1a2332;
+  --terminal-thumb: #3a4a5a;
+  --terminal-thumb-hover: #4a5a6a;
 }
 
 @layer base {

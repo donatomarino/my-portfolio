@@ -1,14 +1,11 @@
 import styles from './Hero.module.css';
 
+import { HEROLINKS } from './hero.data';
+
 export default function Hero() {
-  const links = [
-    { name: 'Ver Proyectos', href: '#projects', styles: 'bg-secondary text-background' },
-    { name: 'Descargar CV', href: 'CV_DonatoMarino.pdf', download: true, styles: 'border-2 border-secondary text-secondary' },
-    { name: 'Contactame', href: 'mailto:donato.m07@gmail.com', styles: 'border-2 border-foreground/30 text-foreground' }
-  ];
 
   return (
-    <section id="home" className={`${styles.hero} bg-background text-foreground py-8 md:py-32`}>
+    <section id="home" aria-label="Hero section" className={`${styles.hero} bg-background text-foreground py-8 md:py-32 min-h-screen`}>
       <div className={`${styles.content} max-w-7xl mx-auto px-6 flex flex-col lg:flex-row gap-12 lg:gap-24 items-center`}>
 
         {/* LEFT - Text */}
@@ -27,7 +24,7 @@ export default function Hero() {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-3 md:gap-4 flex-wrap">
-            {links.map((link) => (
+            {HEROLINKS.map((link) => (
               <a
                 key={link.name}
                 href={link.href}

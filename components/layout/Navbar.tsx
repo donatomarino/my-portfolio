@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTheme } from "next-themes";
 import { Sun, Moon, Menu, X } from "lucide-react";
 
-const items = ["Home", "Projects", "About", "Contact"];
+const items = ["Home", "Experience", "Projects", "Contact"];
 
 export default function Navbar() {
   const { resolvedTheme, setTheme } = useTheme();
