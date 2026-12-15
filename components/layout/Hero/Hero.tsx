@@ -5,7 +5,7 @@ import { HEROLINKS } from './hero.data';
 export default function Hero() {
 
   return (
-    <section id="home" aria-label="Hero section" className={`${styles.hero} bg-background text-foreground py-8 md:py-32 min-h-screen`}>
+    <section id="home" aria-label="Hero section" className={`${styles.hero} scroll-mt-24 bg-background text-foreground py-8 md:py-32 min-h-screen`}>
       <div className={`${styles.content} max-w-7xl mx-auto px-6 flex flex-col lg:flex-row gap-12 lg:gap-24 items-center`}>
 
         {/* LEFT - Text */}

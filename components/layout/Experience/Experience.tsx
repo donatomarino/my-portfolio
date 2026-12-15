@@ -5,7 +5,7 @@ import ExperienceCard from './ExperienceCard';
 
 export default function Experience() {
   return (
-    <section id="experience" aria-label="Experience section" className="bg-background text-foreground">
+    <section id="experience" aria-label="Experience section" className="scroll-mt-24 bg-background text-foreground">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
         {/* Header */}
         <div className="mb-16">
