@@ -1,11 +1,12 @@
 import styles from './Hero.module.css';
 
 import { HEROLINKS } from './hero.data';
+import Button from '@/components/ui/Button';
 
 export default function Hero() {
 
   return (
-    <section id="home" aria-label="Hero section" className={`${styles.hero} scroll-mt-24 bg-background text-foreground py-8 md:py-32 min-h-screen`}>
+    <section id="home" aria-label="Hero section" className={`${styles.hero} scroll-mt-24 bg-background text-foreground py-8 md:pt-32 md:pb-12`}>
       <div className={`${styles.content} max-w-7xl mx-auto px-6 flex flex-col lg:flex-row gap-12 lg:gap-24 items-center`}>
 
         {/* LEFT - Text */}
@@ -15,7 +16,7 @@ export default function Hero() {
           </h1>
 
           <p className="text-lg md:text-xl text-secondary mb-4 md:mb-6 font-medium">
-            Full Stack Developer | Java | PHP | React
+            Full Stack Developer | Java | PHP | React | TypeScript
           </p>
 
           <p className="text-sm md:text-base text-foreground/80 leading-relaxed mb-8 md:mb-10 max-w-lg">
@@ -25,14 +26,13 @@ export default function Hero() {
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-3 md:gap-4 flex-wrap">
             {HEROLINKS.map((link) => (
-              <a
+              <Button 
                 key={link.name}
                 href={link.href}
                 download={link.download}
-                className={`${link.styles} px-6 md:px-8 py-2.5 md:py-3 rounded-lg text-sm md:text-base font-semibold hover:bg-secondary/90 transition-all duration-300 hover:scale-105 w-full sm:w-auto`}
-              >
-                {link.name}
-              </a>
+                className={link.styles}
+                children={link.name}
+              />
             ))}
           </div>
         </div>
@@ -55,7 +55,7 @@ export default function Hero() {
                 <span className={styles.property}>  name</span>
                 : <span className={styles.string}>'Donato Marino'</span>,{'\n'}
                 <span className={styles.property}>  skills</span>
-                : [<span className={styles.string}>'Next.js'</span>, <span className={styles.string}>'Spring Boot'</span>, <span className={styles.string}>'Laravel'</span>],{'\n'}
+                : [<span className={styles.string}>'Next.js'</span>, <span className={styles.string}>'Spring Boot'</span>, <span className={styles.string}>'Laravel'</span>, <span className={styles.string}>'PostgreSQL'</span>],{'\n'}
                 <span className={styles.property}>  role</span>
                 : <span className={styles.string}>'Full Stack Developer'</span>,{'\n'}
                 <span className={styles.property}>  status</span>

@@ -1,18 +1,13 @@
 "use client";
-
-import { useState } from "react";
-import { useTheme } from "next-themes";
 import { Sun, Moon, Menu, X } from "lucide-react";
-
-const items = ["Home", "Experience", "Projects", "Contact"];
+import { useNavBar } from "./useNavBar";
+import { items } from "./useNavBar";
 
 export default function Navbar() {
-  const { resolvedTheme, setTheme } = useTheme();
-  const [selected, setSelected] = useState("Home");
-  const [isOpen, setIsOpen] = useState(false);
-
+  const { resolvedTheme, setTheme, selected, isOpen, setIsOpen, navbarRef } = useNavBar();
+  
   return (
-    <nav aria-label="Main navigation" className="border-b border-foreground/10 px-6 md:px-8 lg:px-10 sticky top-0 bg-background/95 backdrop-blur-md z-50">
+    <nav ref={navbarRef} aria-label="Main navigation" className="border-b border-foreground/10 px-6 md:px-8 lg:px-10 sticky top-0 bg-background/95 backdrop-blur-md z-50">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-x-8 gap-y-3 py-6 md:py-7 lg:py-8">
         {/* Logo */}
         <span className="flex-shrink-0 font-mono text-lg md:text-xl lg:text-2xl font-semibold tracking-tight whitespace-nowrap">
@@ -25,9 +20,7 @@ export default function Navbar() {
             {items.map((item) => (
               <li key={item}>
                 <a
-                  type="button"
-                  onClick={() => setSelected(item)}
-                  aria-pressed={selected === item}
+                  aria-current={selected === item ? "location" : undefined}
                   href={`#${item.toLowerCase()}`}
                   className={`cursor-pointer border-b-2 py-2 lg:py-3 text-sm lg:text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary ${
                     selected === item
@@ -86,12 +79,10 @@ export default function Navbar() {
             {items.map((item) => (
               <li key={item}>
                 <a
-                  type="button"
                   onClick={() => {
-                    setSelected(item);
                     setIsOpen(false);
                   }}
-                  aria-pressed={selected === item}
+                  aria-current={selected === item ? "location" : undefined}
                   href={`#${item.toLowerCase()}`}
                   className={`block cursor-pointer border-l-2 pl-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary ${
                     selected === item

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import type { Project } from "./projects.data";
+import type { Project } from "../projects.data";
+import Button from "@/components/ui/Button";
 
 export default function Card({ project }: { project: Project }) {
   return (
@@ -10,6 +11,7 @@ export default function Card({ project }: { project: Project }) {
           src={project.img}
           alt={`${project.title}`}
           fill
+          loading="eager"
           sizes="(max-width: 768px) 90vw, 896px"
           className="object-contain"
         />
@@ -38,16 +40,14 @@ export default function Card({ project }: { project: Project }) {
 
         <div className="mt-6 flex flex-col gap-3 border-t border-foreground/10 pt-5 sm:flex-row sm:flex-wrap">
           {project.links.map((link) => (
-            <a
+            <Button
               key={link.url}
               href={link.url}
+              className={link.styles}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${link.styles} inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary sm:flex-1`}
-            >
-              {link.label}
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
+              children={link.label}
+            />
           ))}
         </div>
       </div>

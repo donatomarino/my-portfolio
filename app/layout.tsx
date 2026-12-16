@@ -16,6 +16,9 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Donato Marino - Full Stack Developer",
   description: "Portfolio of Donato Marino",
+  icons: {
+    icon: "/favicon.png"
+  }
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

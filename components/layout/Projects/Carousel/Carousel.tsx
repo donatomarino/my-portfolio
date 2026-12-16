@@ -1,66 +1,24 @@
 "use client";
 
-import { Children, useEffect, useRef, useState, type ReactNode, type TouchEvent } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import type { ReactNode } from "react";
 import styles from "./Carousel.module.css";
-
-const SWIPE_THRESHOLD = 50;
-const AUTO_ADVANCE_INTERVAL = 5000;
+import { useCarousel } from "./useCarousel";
 
 export default function Carousel({ children }: { children: ReactNode }) {
-  const slides = Children.toArray(children);
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const touchStartX = useRef<number | null>(null);
-  const selected = Math.min(active, Math.max(slides.length - 1, 0));
-
-  useEffect(() => {
-    if (slides.length < 2 || paused) {
-      return;
-    }
-
-    const intervalId = window.setInterval(() => {
-      setActive((current) => (Math.min(current, slides.length - 1) + 1) % slides.length);
-    }, AUTO_ADVANCE_INTERVAL);
-
-    return () => window.clearInterval(intervalId);
-  }, [paused, selected, slides.length]);
-
-  if (slides.length === 0) {
-    return null;
-  }
-
-  const showNext = () => {
-    setActive((current) => (Math.min(current, slides.length - 1) + 1) % slides.length);
-  };
-
-  const showPrevious = () => {
-    setActive((current) => (Math.min(current, slides.length - 1) - 1 + slides.length) % slides.length);
-  };
-
-  const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
-    touchStartX.current = event.changedTouches[0]?.screenX ?? null;
-  };
-
-  const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
-    const startX = touchStartX.current;
-    const endX = event.changedTouches[0]?.screenX;
-    touchStartX.current = null;
-
-    if (startX === null || endX === undefined) {
-      return;
-    }
-
-    const difference = startX - endX;
-    if (Math.abs(difference) > SWIPE_THRESHOLD) {
-      if (difference > 0) {
-        showNext();
-      } else {
-        showPrevious();
-      }
-    }
-  };
-
+  const carousel = useCarousel(children);
+  if (!carousel) return null;
+  const {
+    slides,
+    selected,
+    showNext,
+    showPrevious,
+    handleTouchStart,
+    handleTouchEnd,
+    setPaused,
+    setActive,
+  } = carousel;
+  
   return (
     <div
       className={styles.carousel}
@@ -82,7 +40,7 @@ export default function Carousel({ children }: { children: ReactNode }) {
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         onTouchCancel={() => {
-          touchStartX.current = null;
+          setActive(selected);
         }}
       >
         {slides.map((slide, index) => {
