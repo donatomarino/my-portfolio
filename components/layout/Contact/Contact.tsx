@@ -8,7 +8,7 @@ export default function Contact() {
   const { onSubmit, result } = useContact();
 
   return (
-    <section id="contact" className="scroll-mt-24 py-16 pt-7 sm:py-20 mt-10 sm:mt-0" aria-label="Contact section">
+    <section id="contact" className="scroll-reveal scroll-mt-24 py-16 pt-7 sm:py-20 mt-10 sm:mt-0" aria-label="Contact section">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <h2 className="bg-gradient-to-r from-secondary to-secondary/70 bg-clip-text text-center text-4xl font-bold text-transparent sm:text-5xl lg:text-6xl">
           ¡Hablemos!

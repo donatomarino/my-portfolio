@@ -1,6 +1,7 @@
 'use client';
 
 import { Experience } from './experience.data';
+import styles from './ExperienceCard.module.css';
 
 interface ExperienceCardProps {
   experience: Experience;
@@ -14,12 +15,12 @@ export default function ExperienceCard({ experience, index }: ExperienceCardProp
     <div className="relative">
       {/* Timeline dot - hidden on mobile */}
       <div className="hidden md:flex absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 top-12">
-        <div className="w-4 h-4 bg-secondary rounded-full ring-4 ring-background relative z-10" />
+        <div className={`w-4 h-4 bg-secondary rounded-full ring-4 ring-background relative z-10 ${styles.node}`} />
       </div>
 
       {/* Card container */}
       <div className={`md:w-1/2 ${isEven ? 'md:ml-0 md:mr-auto md:pr-16' : 'md:ml-auto md:mr-0 md:pl-16'}`}>
-        <div className="group relative bg-gradient-to-br from-foreground/5 to-foreground/0 border border-foreground/10 hover:border-secondary/50 rounded-xl p-6 sm:p-8 transition-all duration-300 hover:shadow-lg hover:shadow-secondary/10">
+        <div className={`group relative bg-gradient-to-br from-foreground/5 to-foreground/0 border border-foreground/10 hover:border-secondary/50 rounded-xl p-6 sm:p-8 transition-all duration-300 hover:shadow-lg hover:shadow-secondary/10 ${styles.timelineCard} ${isEven ? styles.cardFromLeft : styles.cardFromRight}`}>
           
           {/* Header */}
           <div className="mb-4 sm:mb-6">
@@ -28,6 +29,9 @@ export default function ExperienceCard({ experience, index }: ExperienceCardProp
             </h3>
             <p className="text-sm sm:text-base text-foreground/70 font-medium">
               {experience.company}
+            </p>
+            <p className="mt-1 text-sm text-foreground/60">
+              {experience.period}
             </p>
           </div>
 

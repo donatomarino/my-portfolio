@@ -1,0 +1,75 @@
+.cardFromLeft {
+  --experience-enter-x: 2rem;
+}
+
+.cardFromRight {
+  --experience-enter-x: -2rem;
+}
+
+@supports (animation-timeline: view()) and (animation-range: contain 30% contain 50%) {
+  .timelineCard {
+    animation: experience-card-enter 1s linear both;
+    animation-timeline: view();
+    animation-range: contain 30% contain 50%;
+  }
+
+  .node {
+    animation: experience-node-enter 1s linear both;
+    animation-timeline: view();
+    animation-range: contain 30% contain 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timelineCard {
+    animation-name: experience-card-fade;
+  }
+
+  .node {
+    animation-name: experience-node-color;
+  }
+}
+
+@keyframes experience-card-fade {
+  from {
+    opacity: 0.5;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes experience-node-color {
+  from {
+    filter: grayscale(1);
+  }
+
+  to {
+    filter: grayscale(0);
+  }
+}
+
+@keyframes experience-card-enter {
+  from {
+    opacity: 0.25;
+    transform: translateX(var(--experience-enter-x)) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes experience-node-enter {
+  from {
+    filter: grayscale(1);
+    transform: scale(0.35);
+  }
+
+  to {
+    filter: grayscale(0);
+    transform: scale(1);
+  }
+}
